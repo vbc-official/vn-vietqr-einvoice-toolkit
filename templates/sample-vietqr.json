@@ -1,0 +1,14 @@
+{
+  "qrType": "dynamic",
+  "bankCode": "VCB",
+  "bankBin": "970436",
+  "accountNumber": "000012345678",
+  "serviceCode": "QRIBFTTA",
+  "amount": 13000000,
+  "currency": "704",
+  "countryCode": "VN",
+  "merchantName": "CONG TY TNHH MAU VBC",
+  "merchantCity": "HA NOI",
+  "billNumber": "1C26TAA-00000001",
+  "purpose": "TT HD 1C26TAA 00000001"
+}

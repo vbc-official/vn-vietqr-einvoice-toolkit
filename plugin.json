@@ -1,0 +1,21 @@
+{
+  "name": "vn-vietqr-einvoice-toolkit",
+  "version": "1.0.0",
+  "description": "Zero-dependency Vietnam NAPAS 247 VietQR EMVCo TLV generator/CRC-16 verifier and ND 123/2020 & TT 78/2021 e-invoice XML/JSON validator.",
+  "author": "VBC",
+  "license": "MIT",
+  "repository": "https://github.com/vbc-official/vn-vietqr-einvoice-toolkit",
+  "keywords": [
+    "vietqr",
+    "napas247",
+    "emvco",
+    "crc16",
+    "einvoice",
+    "vietnam",
+    "nd123",
+    "tt78"
+  ],
+  "skills": [
+    "skills/vn-vietqr-einvoice-toolkit/SKILL.md"
+  ]
+}
