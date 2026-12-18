@@ -1,42 +1,42 @@
 ---
 name: vn-vietqr-einvoice-toolkit
-description: Generates and verifies Vietnam NAPAS 247 VietQR EMVCo TLV payloads (CRC-16/CCITT-FALSE) and validates Vietnam E-Invoice XML/JSON files under ND 123/2020/ND-CP and TT 78/2021/TT-BTC. Use when working with VietQR bank transfers, EMVCo Tag 38/62/63 checksums, Vietnam VAT invoice XML validation, or invoice-to-QR payment reconciliation.
+description: Tạo và kiểm tra chuỗi VietQR NAPAS 247 EMVCo TLV (CRC-16/CCITT-FALSE) và kiểm định file XML/JSON Hóa đơn điện tử Việt Nam theo Nghị định 123/2020/NĐ-CP và Thông tư 78/2021/TT-BTC. Sử dụng khi làm việc với chuyển khoản VietQR, checksum EMVCo Tag 38/62/63, kiểm tra XML hóa đơn GTGT hoặc đối soát hóa đơn với mã QR thanh toán.
 ---
 
-# Vietnam VietQR & E-Invoice Toolkit
+# Bộ công cụ VietQR NAPAS 247 & Hóa đơn Điện tử Việt Nam
 
-Zero-dependency toolkit for generating/verifying Vietnam NAPAS 247 VietQR EMVCo payloads and validating Vietnam electronic invoices (ND 123/2020/ND-CP & TT 78/2021/TT-BTC).
+Bộ công cụ không phụ thuộc thư viện ngoài để tạo/kiểm tra payload VietQR NAPAS 247 EMVCo và kiểm định hóa đơn điện tử Việt Nam (Nghị định 123/2020/NĐ-CP và Thông tư 78/2021/TT-BTC).
 
-## Capabilities
+## Tính năng
 
-1. **VietQR EMVCo & CRC-16/CCITT-FALSE (`scripts/vietqr_crc.py`, `scripts/vietqr_builder.ts`)**:
-   - Builds static (`11`) and dynamic (`12`) VietQR payloads with NAPAS 247 GUID (`A000000727`), 6-digit bank BIN lookup (VCB, TCB, MBB, ACB, BIDV, CTG, VPB, TPB, etc.), account number, VND currency (`704`), country (`VN`), and Tag 62 bill/purpose fields.
-   - Computes and verifies CRC-16/CCITT-FALSE (`0x1021`, init `0xFFFF`) and validates TLV structure.
+1. **VietQR EMVCo và CRC-16/CCITT-FALSE (`scripts/vietqr_crc.py`, `scripts/vietqr_builder.ts`)**:
+   - Tạo chuỗi VietQR tĩnh (`11`) và động (`12`) với GUID NAPAS 247 (`A000000727`), tra cứu mã BIN ngân hàng 6 chữ số (VCB, TCB, MBB, ACB, BIDV, CTG, VPB, TPB, v.v.), số tài khoản, tiền tệ VND (`704`), quốc gia (`VN`) và Tag 62 (số hóa đơn, nội dung chuyển khoản).
+   - Tính toán và kiểm tra CRC-16/CCITT-FALSE (`0x1021`, khởi tạo `0xFFFF`) cũng như cấu trúc TLV.
 
-2. **Vietnam E-Invoice Validator (`scripts/einvoice_validator.py`)**:
-   - Parses XML (`HDon`/`DLHDon`) and JSON invoices.
-   - Checks 10-digit or 13-digit tax codes (`MST`), invoice form & serial symbols (`KHMSHDon`, `KHHDon`), issue date (`NLap`), VAT rates (`0%`, `5%`, `8%`, `10%`, `KCT`, `KKKNT`), line-item math, totals reconciliation (`TgTCThue`, `TgTThue`, `TgTTTBSo`), and XMLDSig digital signature presence (`DSCKS`).
+2. **Trình kiểm định Hóa đơn điện tử Việt Nam (`scripts/einvoice_validator.py`)**:
+   - Phân tích hóa đơn XML (`HDon`/`DLHDon`) và JSON.
+   - Kiểm tra mã số thuế 10 hoặc 13 chữ số (`MST`), ký hiệu mẫu số và ký hiệu hóa đơn (`KHMSHDon`, `KHHDon`), ngày lập (`NLap`), thuế suất GTGT (`0%`, `5%`, `8%`, `10%`, `KCT`, `KKKNT`), phép tính chi tiết từng dòng, đối soát tổng tiền (`TgTCThue`, `TgTThue`, `TgTTTBSo`) và chữ ký số XMLDSig (`DSCKS`).
 
-3. **Invoice-to-VietQR Reconciliation (`scripts/invoice_reconcile.js`)**:
-   - Cross-checks e-invoice seller bank account (`STKNHang`), currency (`VND`), and grand total (`TgTTTBSo`) against a VietQR payload.
+3. **Đối soát Hóa đơn và VietQR (`scripts/invoice_reconcile.js`)**:
+   - Đối chiếu số tài khoản ngân hàng người bán (`STKNHang`), đơn vị tiền tệ (`VND`) và tổng tiền thanh toán (`TgTTTBSo`) trên hóa đơn điện tử với chuỗi VietQR.
 
-## Quick Commands
+## Lệnh chạy nhanh
 
 ```bash
-# Generate and verify VietQR from sample JSON (Python)
+# Tạo và kiểm tra VietQR từ JSON mẫu (Python)
 python scripts/vietqr_crc.py generate --input templates/sample-vietqr.json --verify --json
 
-# Validate sample E-Invoice XML (Python)
+# Kiểm định XML Hóa đơn điện tử mẫu (Python)
 python scripts/einvoice_validator.py templates/sample-einvoice.xml
 
-# Generate and verify VietQR (Node 26 TypeScript)
+# Tạo và kiểm tra VietQR (Node 26 TypeScript)
 node scripts/vietqr_builder.ts --input templates/sample-vietqr.json
 
-# Reconcile E-Invoice and VietQR (Node.js)
+# Đối soát Hóa đơn điện tử và VietQR (Node.js)
 node scripts/invoice_reconcile.js --invoice templates/sample-einvoice.xml
 ```
 
-## References
+## Tài liệu tham khảo
 
 - [references/vietqr-emvco-spec.md](references/vietqr-emvco-spec.md)
 - [references/einvoice-nd123-tt78-schema.md](references/einvoice-nd123-tt78-schema.md)

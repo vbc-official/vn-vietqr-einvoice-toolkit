@@ -1,8 +1,9 @@
 {
   "name": "vn-vietqr-einvoice-toolkit",
+  "displayName": "Bộ công cụ VietQR NAPAS 247 & Hóa đơn Điện tử (NĐ 123 / TT 78)",
   "version": "1.0.0",
-  "description": "Zero-dependency Vietnam NAPAS 247 VietQR EMVCo TLV generator/CRC-16 verifier and ND 123/2020 & TT 78/2021 e-invoice XML/JSON validator.",
-  "author": "VBC",
+  "description": "Tạo & kiểm tra mã VietQR NAPAS 247 EMVCo (CRC-16/CCITT-FALSE) và kiểm định hóa đơn điện tử XML/JSON theo Nghị định 123/2020/NĐ-CP & Thông tư 78/2021/TT-BTC.",
+  "author": "Cộng đồng Doanh nghiệp Việt Nam (VBC)",
   "license": "MIT",
   "repository": "https://github.com/vbc-official/vn-vietqr-einvoice-toolkit",
   "keywords": [
